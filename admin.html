@@ -1,0 +1,23 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Admin — Rungkad Play (Mode Edukasi)</title><link rel="stylesheet" href="assets/css/app.css"></head><body>
+<div class="banner" role="alert"><strong>⚠ SIMULASI JUDI ONLINE — MODE EDUKASI</strong><span>Panel ini memperlihatkan bagaimana konfigurasi sistem mengubah peluang pemain. Semua nilai virtual.</span></div>
+<div class="admin"><aside class="side"><div class="brand">🎰 RUNGKAD<b>ADMIN</b></div>
+<nav><a href="#ov">📊 Ringkasan</a><a href="#wrc">🎚️ Win rate</a><a href="#mul">✖️ Multiplier</a><a href="#pre">🎯 Preset</a><a href="#bal">💰 Saldo</a><a href="#log">📜 Log</a></nav>
+<a class="btn ghost" href="index.html" target="_blank" rel="noopener">Buka halaman User ↗</a><div class="sync"><i></i><span>Tersinkron · <b data-bind="rev"></b></span></div></aside>
+<main><header class="ph"><div><h1>Control Panel</h1><p class="muted">Perubahan langsung disimpan, disiarkan ke halaman User, dan berlaku mulai spin berikutnya.</p></div><div class="pill">Mode aktif: <b data-bind="cfgMode"></b></div></header>
+<p id="err" class="neg" role="status"></p>
+<section id="ov" class="kpis">
+<div class="card kpi"><i>🎚️</i><div><span>Win rate aktif</span><b data-bind="cfgWin"></b></div></div><div class="card kpi"><i>✖️</i><div><span>Multiplier</span><b data-bind="cfgMult"></b></div></div><div class="card kpi"><i>📈</i><div><span>RTP teoritis (taruhan 5.000)</span><b data-bind="rtp"></b></div></div><div class="card kpi"><i>💰</i><div><span>Saldo virtual user</span><b data-bind="balance"></b></div></div>
+<div class="card kpi"><i>🎰</i><div><span>Total spin</span><b data-bind="spins"></b></div></div><div class="card kpi"><i>✅</i><div><span>Total menang</span><b class="pos" data-bind="wins"></b></div></div><div class="card kpi"><i>❌</i><div><span>Total kalah</span><b class="neg" data-bind="losses"></b></div></div></section>
+<div class="grid2"><section id="wrc" class="card"><h2>Kontrol win rate</h2><p class="muted">Parameter probabilitas, bukan jaminan hasil dalam sejumlah putaran.</p><div class="bigv" data-bind="cfgWin"></div>
+<div class="row"><input id="wr" type="range" min="0" max="100" step="1" aria-label="Win rate" style="flex:1"><input id="wrn" type="number" min="0" max="100" step="1" style="width:88px" aria-label="Win rate angka"><span>%</span></div><div class="ticks"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div></section>
+<div class="col"><section id="mul" class="card"><h2>Multiplier maksimum</h2><p class="muted">Multiplier tiap kemenangan diacak dari tier ≤ batas ini. Tier besar sangat langka (lihat Paytable di halaman User).</p><div class="chips"><button class="btn" data-mult="2">2x</button><button class="btn" data-mult="5">5x</button><button class="btn" data-mult="10">10x</button><button class="btn" data-mult="100">100x</button></div></section>
+<section class="card"><h2>Uji statistik</h2><div class="row"><button id="batch" class="btn">Simulasi 10.000 spin</button></div><p id="batchOut" class="muted">Membandingkan hasil acak dengan win rate teoritis. Tidak mengubah data.</p></section></div></div>
+<section id="pre" class="card"><h2>Preset skenario edukasi</h2><div class="tiles">
+<button class="tile" data-preset="PANCINGAN"><b>Mode Pancingan</b><span class="pc">80%</span><small>Peluang tinggi membuat sistem terasa mudah dimenangkan.</small></button>
+<button class="tile" data-preset="FAIR"><b>Mode Adil</b><span class="pc">50%</span><small>Peluang menang dan kalah seimbang.</small></button>
+<button class="tile" data-preset="RUNGKAD"><b>Mode Rungkad</b><span class="pc">5%</span><small>Peluang rendah menguras saldo virtual.</small></button></div></section>
+<section id="bal" class="card"><h2>Manajemen saldo user</h2><p class="muted">Saldo saat ini: <b id="cfgBal"></b></p>
+<div class="row"><input id="amt" type="number" min="1" step="1" placeholder="Nominal koin" aria-label="Nominal"><button id="add" class="btn primary">Add Balance</button><button id="restore" class="btn">Restore Default (100.000)</button><button id="zero" class="btn">Reset Balance (0)</button></div>
+<div class="zone"><p><b class="neg">Zona berbahaya</b> · menghapus statistik, riwayat, dan konfigurasi.</p><button id="reset" class="btn danger">Reset Simulation Data</button></div></section>
+<section id="log" class="card"><h2>System monitoring log</h2><div class="scroll"><table><thead><tr><th>Timestamp</th><th>Event</th><th>Win rate aktif</th><th>Multiplier</th><th>Bet</th><th>Result</th></tr></thead><tbody id="logs"></tbody></table></div></section>
+</main></div><script src="assets/js/core.js"></script><script src="assets/js/admin.js"></script></body></html>
